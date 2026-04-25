@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Design System</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    background: #D8E3F2;
+    min-height: 100vh;
+    padding: 24px;
+  }
+  .canvas {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+
+  /* ---- LEFT COLOR PALETTES ---- */
+  .palette-col {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    width: 220px;
+    flex-shrink: 0;
+  }
+  .palette-card {
+    border-radius: 16px;
+    overflow: hidden;
+  }
+  .palette-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 16px 12px;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .palette-header span:last-child { font-weight: 400; font-size: 13px; }
+  .swatch-row {
+    display: flex;
+    height: 28px;
+  }
+  .swatch {
+    flex: 1;
+  }
+
+  /* ---- RIGHT GRID ---- */
+  .grid-area {
+    flex: 1;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: auto auto auto;
+    gap: 14px;
+  }
+  .card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---- TYPOGRAPHY CARDS ---- */
+  .type-card .type-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #94A3B8;
+    margin-bottom: 4px;
+    font-weight: 500;
+  }
+  .type-card .type-preview {
+    font-size: 80px;
+    font-weight: 700;
+    color: #1E293B;
+    line-height: 1;
+    margin-top: 4px;
+    letter-spacing: -2px;
+  }
+  .type-card.body .type-preview { color: #334155; font-weight: 400; }
+  .type-card.label .type-preview { color: #475569; font-weight: 400; }
+
+  /* ---- BUTTONS CARD ---- */
+  .buttons-card {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px;
+  }
+  .btn {
+    padding: 10px 22px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+    border: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-width: 110px;
+    justify-content: center;
+  }
+  .btn-primary { background: #10B981; color: #fff; }
+  .btn-secondary { background: #fff; color: #1E293B; border: 1.5px solid #E2E8F0; }
+  .btn-inverted { background: #1E293B; color: #fff; }
+  .btn-outlined { background: #fff; color: #1E293B; border: 1.5px solid #1E293B; }
+
+  /* ---- SEARCH CARD ---- */
+  .search-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 20px;
+  }
+  .search-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    background: #F8FAFC;
+    border: 1.5px solid #E2E8F0;
+    border-radius: 10px;
+    padding: 12px 18px;
+    width: 100%;
+    max-width: 220px;
+  }
+  .search-box span {
+    font-size: 14px;
+    color: #94A3B8;
+    font-weight: 400;
+  }
+
+  /* ---- LINES CARD ---- */
+  .lines-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 18px;
+    padding: 28px 24px;
+  }
+  .progress-line {
+    height: 5px;
+    border-radius: 99px;
+  }
+
+  /* ---- NAV ICONS CARD ---- */
+  .nav-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+    padding: 28px 20px;
+  }
+  .nav-icon {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+  }
+  .nav-icon.active { background: #10B981; }
+  .nav-icon svg { width: 22px; height: 22px; }
+
+  /* ---- ROW 3: SMALL ITEMS ---- */
+  .row3-right {
+    display: grid;
+    grid-column: span 2;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .fab-card {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+  }
+  .fab-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 14px;
+    background: #F59E0B;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .fab-label-btn {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background: #10B981;
+    color: #fff;
+    border-radius: 10px;
+    padding: 12px 20px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+  }
+  .circles-card {
+    grid-column: span 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 14px;
+    padding: 24px 16px;
+  }
+  .circle-btn {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .circle-btn svg { width: 22px; height: 22px; }
+</style>
+</head>
+<body>
+<div class="canvas">
+
+  <!-- LEFT: COLOR PALETTES -->
+  <div class="palette-col">
+
+    <!-- Primary Green -->
+    <div class="palette-card">
+      <div class="palette-header" style="background:#10B981;">
+        <span>Primary</span><span>#10B981</span>
+      </div>
+      <div class="swatch-row">
+        <div class="swatch" style="background:#064E3B;"></div>
+        <div class="swatch" style="background:#065F46;"></div>
+        <div class="swatch" style="background:#047857;"></div>
+        <div class="swatch" style="background:#059669;"></div>
+        <div class="swatch" style="background:#10B981;"></div>
+        <div class="swatch" style="background:#34D399;"></div>
+        <div class="swatch" style="background:#6EE7B7;"></div>
+        <div class="swatch" style="background:#A7F3D0;"></div>
+        <div class="swatch" style="background:#D1FAE5;"></div>
+        <div class="swatch" style="background:#F0FDF4;"></div>
+      </div>
+    </div>
+
+    <!-- Secondary Blue -->
+    <div class="palette-card">
+      <div class="palette-header" style="background:#3B82F6;">
+        <span>Secondary</span><span>#3B82F6</span>
+      </div>
+      <div class="swatch-row">
+        <div class="swatch" style="background:#1E3A8A;"></div>
+        <div class="swatch" style="background:#1E40AF;"></div>
+        <div class="swatch" style="background:#1D4ED8;"></div>
+        <div class="swatch" style="background:#2563EB;"></div>
+        <div class="swatch" style="background:#3B82F6;"></div>
+        <div class="swatch" style="background:#60A5FA;"></div>
+        <div class="swatch" style="background:#93C5FD;"></div>
+        <div class="swatch" style="background:#BFDBFE;"></div>
+        <div class="swatch" style="background:#DBEAFE;"></div>
+        <div class="swatch" style="background:#EFF6FF;"></div>
+      </div>
+    </div>
+
+    <!-- Tertiary Amber -->
+    <div class="palette-card">
+      <div class="palette-header" style="background:#F59E0B;">
+        <span>Tertiary</span><span>#F59E0B</span>
+      </div>
+      <div class="swatch-row">
+        <div class="swatch" style="background:#78350F;"></div>
+        <div class="swatch" style="background:#92400E;"></div>
+        <div class="swatch" style="background:#B45309;"></div>
+        <div class="swatch" style="background:#D97706;"></div>
+        <div class="swatch" style="background:#F59E0B;"></div>
+        <div class="swatch" style="background:#FBBF24;"></div>
+        <div class="swatch" style="background:#FCD34D;"></div>
+        <div class="swatch" style="background:#FDE68A;"></div>
+        <div class="swatch" style="background:#FEF3C7;"></div>
+        <div class="swatch" style="background:#FFFBEB;"></div>
+      </div>
+    </div>
+
+    <!-- Neutral -->
+    <div class="palette-card">
+      <div class="palette-header" style="background:#64748B;">
+        <span>Neutral</span><span>#64748B</span>
+      </div>
+      <div class="swatch-row">
+        <div class="swatch" style="background:#0F172A;"></div>
+        <div class="swatch" style="background:#1E293B;"></div>
+        <div class="swatch" style="background:#334155;"></div>
+        <div class="swatch" style="background:#475569;"></div>
+        <div class="swatch" style="background:#64748B;"></div>
+        <div class="swatch" style="background:#94A3B8;"></div>
+        <div class="swatch" style="background:#CBD5E1;"></div>
+        <div class="swatch" style="background:#E2E8F0;"></div>
+        <div class="swatch" style="background:#F1F5F9;"></div>
+        <div class="swatch" style="background:#F8FAFC;"></div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- RIGHT: COMPONENT GRID -->
+  <div class="grid-area">
+
+    <!-- ROW 1 -->
+
+    <!-- Headline Typography -->
+    <div class="card type-card">
+      <div class="type-meta">
+        <span>Headline</span>
+        <span>Plus Jakarta Sans</span>
+      </div>
+      <div class="type-preview">Aa</div>
+    </div>
+
+    <!-- Buttons -->
+    <div class="card buttons-card">
+      <button class="btn btn-primary">Primary</button>
+      <button class="btn btn-secondary">Secondary</button>
+      <button class="btn btn-inverted">Inverted</button>
+      <button class="btn btn-outlined">Outlined</button>
+    </div>
+
+    <!-- Search -->
+    <div class="card search-card">
+      <div class="search-box">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <span>Search</span>
+      </div>
+    </div>
+
+    <!-- ROW 2 -->
+
+    <!-- Body Typography -->
+    <div class="card type-card body">
+      <div class="type-meta">
+        <span>Body</span>
+        <span>Plus Jakarta Sans</span>
+      </div>
+      <div class="type-preview">Aa</div>
+    </div>
+
+    <!-- Progress Lines -->
+    <div class="card lines-card">
+      <div class="progress-line" style="background:#10B981; width:90%;"></div>
+      <div class="progress-line" style="background:#3B82F6; width:72%;"></div>
+      <div class="progress-line" style="background:#92400E; width:50%;"></div>
+    </div>
+
+    <!-- Nav Icons -->
+    <div class="card nav-card">
+      <div class="nav-icon active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/>
+          <polyline points="9 22 9 12 15 12 15 22"/>
+        </svg>
+      </div>
+      <div class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+      </div>
+      <div class="nav-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+          <circle cx="12" cy="7" r="4"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- ROW 3 -->
+
+    <!-- Label Typography -->
+    <div class="card type-card label">
+      <div class="type-meta">
+        <span>Label</span>
+        <span>Plus Jakarta Sans</span>
+      </div>
+      <div class="type-preview">Aa</div>
+    </div>
+
+    <!-- Orange FAB -->
+    <div class="card fab-card">
+      <div class="fab-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Green Label FAB -->
+    <div class="card fab-card">
+      <button class="fab-label-btn">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/>
+          <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/>
+        </svg>
+        Label
+      </button>
+    </div>
+
+    <!-- Circle Icon Buttons -->
+    <div class="card circles-card">
+      <!-- Green wand -->
+      <div class="circle-btn" style="background:#10B981;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M15 4V2m0 14v-2M8 9H2m14 0h-2M13.8 6.2l1.4-1.4M4.2 15.8l1.4-1.4M13.8 11.8l1.4 1.4M4.2 6.2l1.4 1.4"/>
+          <path d="M3 21l9-9"/>
+        </svg>
+      </div>
+      <!-- Blue share -->
+      <div class="circle-btn" style="background:#3B82F6;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/>
+          <line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/>
+        </svg>
+      </div>
+      <!-- Orange tag -->
+      <div class="circle-btn" style="background:#F59E0B;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+          <line x1="7" y1="7" x2="7.01" y2="7"/>
+        </svg>
+      </div>
+      <!-- Red trash -->
+      <div class="circle-btn" style="background:#EF4444;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="3 6 5 6 21 6"/>
+          <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+        </svg>
+      </div>
+    </div>
+
+  </div>
+</div>
+</body>
+</html>
